@@ -1,9 +1,8 @@
 :root {
-    --rouge: #b5121b;
-    --rouge-ombre: #7f0a11;
-    --aubergine: #3a323e;
-    --gris: #6a6170;
-    --carton: #f7f5f3;
+    --ambre: #e8a33d;
+    --ambre-ombre: #b87a1c;
+    --encre: #18171c;
+    --papier: #f4f5f0;
 }
 
 * {
@@ -13,9 +12,9 @@
 
 body {
     margin: 0;
-    background: #fff;
-    color: var(--aubergine);
-    font: 1.125rem/1.55 Lato, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--papier);
+    color: var(--encre);
+    font: 1.125rem/1.55 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
 }
 
 h1,
@@ -26,16 +25,19 @@ p {
 
 h1,
 h2 {
-    font-weight: 900;
+    font-weight: 700;
     text-wrap: balance;
 }
 
 a {
-    color: var(--rouge);
+    color: inherit;
+    text-decoration-color: var(--ambre);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.2em;
 }
 
 a:hover {
-    color: var(--aubergine);
+    text-decoration-color: currentColor;
 }
 
 a:focus-visible {
@@ -52,8 +54,7 @@ a:focus-visible {
 /* En-tête */
 
 header {
-    background: var(--rouge);
-    color: #fff;
+    background: var(--ambre);
 }
 
 header .contenu {
@@ -77,7 +78,7 @@ header .contenu {
 }
 
 h1 {
-    font-size: clamp(2.25rem, 1.2rem + 3.2vw, 3.5rem);
+    font-size: clamp(2.125rem, 1.2rem + 3vw, 3.25rem);
     line-height: 1.05;
     letter-spacing: -0.02em;
 }
@@ -85,20 +86,20 @@ h1 {
 .bouton {
     padding: 1rem 1.75rem;
     border-radius: 99rem;
-    background: #fff;
-    color: var(--aubergine);
+    background: var(--encre);
+    color: var(--papier);
     font-size: 1.1875rem;
-    font-weight: 900;
+    font-weight: 700;
     text-decoration: none;
 }
 
 .bouton:hover {
-    background: var(--aubergine);
-    color: #fff;
+    background: var(--papier);
+    color: var(--encre);
 }
 
 .bouton:focus-visible {
-    outline-color: #fff;
+    outline-color: var(--encre);
 }
 
 /* Sous-bock */
@@ -109,38 +110,51 @@ h1 {
 }
 
 .sous-bock text {
-    fill: var(--aubergine);
-    font-weight: 900;
-    font-style: italic;
+    fill: var(--encre);
+    font-weight: 700;
     text-anchor: middle;
 }
 
 .sous-bock .web {
-    fill: var(--gris);
-}
-
-.sous-bock .nancy {
-    fill: var(--rouge);
+    font-weight: 500;
 }
 
 .ombre {
-    fill: var(--rouge-ombre);
+    fill: var(--ambre-ombre);
 }
 
 .carton {
-    fill: var(--carton);
+    fill: var(--papier);
 }
 
 .lisere,
-.filet {
+.filet,
+.verre,
+.paille {
     fill: none;
-    stroke: var(--rouge);
+    stroke: var(--encre);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.lisere {
     stroke-width: 7;
 }
 
 .filet {
-    stroke: var(--aubergine);
     stroke-width: 3;
+}
+
+.verre {
+    stroke-width: 19;
+}
+
+.paille {
+    stroke-width: 13;
+}
+
+.boisson {
+    fill: var(--ambre);
 }
 
 /* Infos pratiques */
@@ -160,8 +174,8 @@ h2 {
 /* Pied de page */
 
 footer {
-    background: var(--aubergine);
-    color: #fff;
+    background: var(--encre);
+    color: var(--papier);
 }
 
 footer .contenu {
@@ -179,15 +193,9 @@ footer h2 {
     font-size: clamp(2.125rem, 1.6rem + 1.6vw, 2.75rem);
 }
 
-footer a,
-footer a:hover {
-    color: #fff;
+footer a {
     font-weight: 700;
     overflow-wrap: anywhere;
-}
-
-footer a:hover {
-    text-decoration-thickness: 3px;
 }
 
 nav {
