@@ -14,7 +14,11 @@ body {
     margin: 0;
     background: var(--papier);
     color: var(--encre);
-    font: 1.125rem/1.55 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    font:
+        1.125rem/1.55 'Space Grotesk',
+        'Helvetica Neue',
+        Arial,
+        sans-serif;
 }
 
 h1,

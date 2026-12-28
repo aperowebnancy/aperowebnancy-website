@@ -1,30 +1,30 @@
 [build]
-  command = "pnpm build"
-  publish = "dist"
+command = "pnpm build"
+publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "26"
+NODE_VERSION = "26"
 
 # Anciennes pages du site Next.js (archivé sous le tag archive-site-nextjs)
 
 # Liste et fiches des talks : Meetup garde l'historique
 [[redirects]]
-  from = "/talks/*"
-  to = "https://www.meetup.com/fr-fr/aperos-web-nancy/events/?type=past"
-  status = 301
+from = "/talks/*"
+to = "https://www.meetup.com/fr-fr/aperos-web-nancy/events/?type=past"
+status = 301
 
 [[redirects]]
-  from = "/speakers/*"
-  to = "/"
-  status = 301
+from = "/speakers/*"
+to = "/"
+status = 301
 
 [[redirects]]
-  from = "/faq"
-  to = "/"
-  status = 301
+from = "/faq"
+to = "/"
+status = 301
 
 # Astro génère sitemap-index.xml, l'ancien site servait sitemap.xml
 [[redirects]]
-  from = "/sitemap.xml"
-  to = "/sitemap-index.xml"
-  status = 301
+from = "/sitemap.xml"
+to = "/sitemap-index.xml"
+status = 301
