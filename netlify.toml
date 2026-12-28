@@ -1,3 +1,24 @@
 [build]
-  command = "npm run build && npm run export"
-  publish = "out"
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "26"
+
+# Anciennes pages du site Next.js (archivé sous le tag archive-site-nextjs)
+
+# Liste et fiches des talks : Meetup garde l'historique
+[[redirects]]
+  from = "/talks/*"
+  to = "https://www.meetup.com/fr-fr/aperos-web-nancy/events/?type=past"
+  status = 301
+
+[[redirects]]
+  from = "/speakers/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/faq"
+  to = "/"
+  status = 301

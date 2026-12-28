@@ -1,61 +1,19 @@
 {
     "name": "aperowebnancy-website",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "private": true,
+    "type": "module",
+    "packageManager": "pnpm@12.21.0",
+    "engines": {
+        "node": "26.x",
+        "pnpm": "12.x"
+    },
     "scripts": {
-        "dev": "next dev",
-        "test:watch": "jest --watch",
-        "test": "jest",
-        "build": "next build",
-        "postbuild": "next-sitemap && node ./scripts/generate-images/index.js",
-        "export": "next export && yarn build:rss",
-        "build:rss": "node ./.next/server/scripts/build-rss.js",
-        "start": "next start",
-        "generate-images": "node scripts/generate-images/index.js",
-        "doctoc": "doctoc ./.github/CONTRIBUTING.md",
-        "lint": "eslint .",
-        "format": "prettier --write --check \"**/*.+(js|md|mdx|json)\""
+        "dev": "astro dev",
+        "build": "astro build",
+        "preview": "astro preview"
     },
     "dependencies": {
-        "@mdx-js/loader": "^1.6.16",
-        "@mdx-js/runtime": "^1.6.16",
-        "@next/mdx": "^9.5.2",
-        "@tailwindcss/typography": "^0.2.0",
-        "fast-glob": "^3.2.4",
-        "gray-matter": "^4.0.2",
-        "next": "9.5.2",
-        "prop-types": "^15.7.2",
-        "react": "16.13.1",
-        "react-dom": "16.13.1",
-        "sass": "^1.26.11"
-    },
-    "devDependencies": {
-        "@testing-library/jest-dom": "^5.11.4",
-        "@testing-library/react": "^11.0.4",
-        "babel-jest": "^26.5.0",
-        "doctoc": "^1.4.0",
-        "eslint": "^7.6.0",
-        "eslint-config-zyhou": "^0.0.15",
-        "eslint-plugin-mdx": "^1.15.1",
-        "husky": "^4.2.5",
-        "isomorphic-unfetch": "^3.1.0",
-        "jest": "^26.5.0",
-        "lint-staged": "^10.2.11",
-        "msw": "^0.21.2",
-        "next-sitemap": "^1.2.4",
-        "postcss-preset-env": "^6.7.0",
-        "prettier": "^2.0.5",
-        "puppeteer": "^5.3.1",
-        "rss": "^1.2.2",
-        "tailwindcss": "^1.7.2"
-    },
-    "husky": {
-        "hooks": {
-            "pre-commit": "lint-staged"
-        }
-    },
-    "lint-staged": {
-        "*.js": "eslint",
-        "*.{js,json,md}": "prettier --write"
+        "astro": "^7.5.3"
     }
 }

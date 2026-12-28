@@ -1,0 +1,80 @@
+---
+import SousBock from '../components/SousBock.astro';
+import '../styles/global.css';
+
+const titre = 'Apéro Web Nancy';
+const description =
+    "Une fois par mois, les développeurs web et mobile de Nancy se retrouvent autour d'un verre. Dates et inscriptions sur Meetup.";
+const meetup = 'https://www.meetup.com/fr-fr/aperos-web-nancy/';
+const email = 'aperowebnancy+meetup@gmail.com';
+---
+
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{titre}</title>
+    <meta name="description" content={description}>
+    <link rel="canonical" href={Astro.site}>
+    <meta name="theme-color" content="#b5121b">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:url" content={Astro.site}>
+    <meta property="og:title" content={titre}>
+    <meta property="og:description" content={description}>
+    <meta property="og:image" content={new URL('/generic-og-image.png', Astro.site)}>
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,900&amp;display=swap">
+</head>
+<body>
+    <header>
+        <div class="contenu">
+            <div class="intro">
+                <h1>Une fois par mois, les développeurs web et mobile de Nancy se retrouvent autour d'un verre</h1>
+                <p>Un sujet, des questions, des retours d'expérience. Ouvert aux étudiants comme aux professionnels.</p>
+                <a class="bouton" href={meetup}>S'inscrire sur Meetup</a>
+            </div>
+            <SousBock />
+        </div>
+    </header>
+
+    <main class="contenu">
+        <section>
+            <h2>Le dernier mercredi du mois, à 19&nbsp;h</h2>
+            <p>La date exacte est annoncée sur Meetup. Elle bouge parfois&nbsp;: vérifiez avant de venir.</p>
+        </section>
+        <section>
+            <h2>À la Rhumerie La&nbsp;Plantation</h2>
+            <p><a href="https://www.openstreetmap.org/search?query=8%20rue%20Raymond%20Poincar%C3%A9%20Nancy">8, rue Raymond Poincaré, Nancy</a></p>
+        </section>
+        <section>
+            <h2>Avec ou sans talk</h2>
+            <p>Pas de speaker certains mois&nbsp;? On se retrouve quand même pour parler tech.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="contenu">
+            <section>
+                <h2>Envie de présenter un sujet&nbsp;?</h2>
+                <p>5 à 20 minutes suffisent. Écrivez à <a href={`mailto:${email}`}>{email}</a></p>
+            </section>
+            <nav aria-label="Communauté">
+                <a href="https://discord.gg/Q8X8Bxq">Discord</a>
+                <a href="https://www.youtube.com/channel/UC1kL4s_0LmZj0TQ4qmC3oZw">YouTube</a>
+                <a href="https://twitter.com/AperoWebNancy">Twitter</a>
+                <a href="https://github.com/aperowebnancy">GitHub</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

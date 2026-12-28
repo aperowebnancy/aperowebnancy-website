@@ -1,0 +1,202 @@
+:root {
+    --rouge: #b5121b;
+    --rouge-ombre: #7f0a11;
+    --aubergine: #3a323e;
+    --gris: #6a6170;
+    --carton: #f7f5f3;
+}
+
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: var(--aubergine);
+    font: 1.125rem/1.55 Lato, 'Helvetica Neue', Arial, sans-serif;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+h1,
+h2 {
+    font-weight: 900;
+    text-wrap: balance;
+}
+
+a {
+    color: var(--rouge);
+}
+
+a:hover {
+    color: var(--aubergine);
+}
+
+a:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+}
+
+.contenu {
+    max-width: 77.5rem;
+    margin: 0 auto;
+    padding: 5rem 5vw;
+}
+
+/* En-tête */
+
+header {
+    background: var(--rouge);
+    color: #fff;
+}
+
+header .contenu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+    align-items: center;
+    padding-block: 3rem;
+}
+
+.intro {
+    flex: 1 1 25rem;
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+}
+
+.intro p {
+    max-width: 32em;
+    font-size: 1.25rem;
+}
+
+h1 {
+    font-size: clamp(2.25rem, 1.2rem + 3.2vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+
+.bouton {
+    padding: 1rem 1.75rem;
+    border-radius: 99rem;
+    background: #fff;
+    color: var(--aubergine);
+    font-size: 1.1875rem;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.bouton:hover {
+    background: var(--aubergine);
+    color: #fff;
+}
+
+.bouton:focus-visible {
+    outline-color: #fff;
+}
+
+/* Sous-bock */
+
+.sous-bock {
+    flex: 1 1 26rem;
+    height: auto;
+}
+
+.sous-bock text {
+    fill: var(--aubergine);
+    font-weight: 900;
+    font-style: italic;
+    text-anchor: middle;
+}
+
+.sous-bock .web {
+    fill: var(--gris);
+}
+
+.sous-bock .nancy {
+    fill: var(--rouge);
+}
+
+.ombre {
+    fill: var(--rouge-ombre);
+}
+
+.carton {
+    fill: var(--carton);
+}
+
+.lisere,
+.filet {
+    fill: none;
+    stroke: var(--rouge);
+    stroke-width: 7;
+}
+
+.filet {
+    stroke: var(--aubergine);
+    stroke-width: 3;
+}
+
+/* Infos pratiques */
+
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+    gap: 2.5rem 3.5rem;
+}
+
+h2 {
+    margin-bottom: 0.5rem;
+    font-size: 2.125rem;
+    line-height: 1.1;
+}
+
+/* Pied de page */
+
+footer {
+    background: var(--aubergine);
+    color: #fff;
+}
+
+footer .contenu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem 4.5rem;
+    align-items: end;
+}
+
+footer section {
+    flex: 2 1 26rem;
+}
+
+footer h2 {
+    font-size: clamp(2.125rem, 1.6rem + 1.6vw, 2.75rem);
+}
+
+footer a,
+footer a:hover {
+    color: #fff;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+footer a:hover {
+    text-decoration-thickness: 3px;
+}
+
+nav {
+    flex: 1 1 15rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+}
+
+nav a {
+    padding-block: 0.625rem;
+}

@@ -15,7 +15,7 @@ Veuillez remplir les informations ci-dessous pour accélérer la validation de n
 **Todo list**:
 
 -   [ ] Documentation ajoutée dans le README.md
--   [ ] Tests
+-   [ ] Rendu vérifié sur grand écran et sur mobile
 -   [ ] RFR (Ready For Review) label
 
 <!-- N'hésitez pas à ajouter des commentaires supplémentaires et/ou une capture d'écran -->
