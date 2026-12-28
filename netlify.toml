@@ -22,3 +22,9 @@
   from = "/faq"
   to = "/"
   status = 301
+
+# Astro génère sitemap-index.xml, l'ancien site servait sitemap.xml
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-index.xml"
+  status = 301
