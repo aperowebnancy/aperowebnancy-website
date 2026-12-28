@@ -2,11 +2,48 @@
 import SousBock from '../components/SousBock.astro';
 import '../styles/global.css';
 
-const titre = 'Apéro Web Nancy';
+const nom = 'Apéro Web Nancy';
+const titre = `${nom} : le meetup des développeurs web et mobile`;
 const description =
     "Une fois par mois, les développeurs web et mobile de Nancy se retrouvent autour d'un verre. Dates et inscriptions sur Meetup.";
 const meetup = 'https://www.meetup.com/fr-fr/aperos-web-nancy/';
 const email = 'aperowebnancy+meetup@gmail.com';
+const reseaux = {
+    Discord: 'https://discord.gg/Q8X8Bxq',
+    YouTube: 'https://www.youtube.com/channel/UC1kL4s_0LmZj0TQ4qmC3oZw',
+    Twitter: 'https://twitter.com/AperoWebNancy',
+    GitHub: 'https://github.com/aperowebnancy',
+};
+
+const url = Astro.site.href;
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'WebSite',
+            '@id': `${url}#site`,
+            url,
+            name: nom,
+            alternateName: ['Apéros Web Nancy', 'Apéro Web'],
+            description,
+            inLanguage: 'fr',
+            publisher: { '@id': `${url}#organisation` },
+        },
+        {
+            '@type': 'Organization',
+            '@id': `${url}#organisation`,
+            url,
+            name: nom,
+            description: 'Communauté de développeurs web et mobile à Nancy, réunie chaque mois autour d\'un verre.',
+            logo: `${url}icon-512.png`,
+            image: `${url}partage.png`,
+            email,
+            foundingDate: '2014',
+            areaServed: { '@type': 'City', name: 'Nancy' },
+            sameAs: [meetup, ...Object.values(reseaux)],
+        },
+    ],
+};
 ---
 
 <!doctype html>
@@ -20,6 +57,7 @@ const email = 'aperowebnancy+meetup@gmail.com';
     <meta name="theme-color" content="#e8a33d">
 
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content={nom}>
     <meta property="og:locale" content="fr_FR">
     <meta property="og:url" content={Astro.site}>
     <meta property="og:title" content={titre}>
@@ -38,6 +76,8 @@ const email = 'aperowebnancy+meetup@gmail.com';
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&amp;display=swap">
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </head>
 <body>
     <header>
@@ -73,10 +113,7 @@ const email = 'aperowebnancy+meetup@gmail.com';
                 <p>5 à 20 minutes suffisent. Écrivez à <a href={`mailto:${email}`}>{email}</a></p>
             </section>
             <nav aria-label="Communauté">
-                <a href="https://discord.gg/Q8X8Bxq">Discord</a>
-                <a href="https://www.youtube.com/channel/UC1kL4s_0LmZj0TQ4qmC3oZw">YouTube</a>
-                <a href="https://twitter.com/AperoWebNancy">Twitter</a>
-                <a href="https://github.com/aperowebnancy">GitHub</a>
+                {Object.entries(reseaux).map(([reseau, lien]) => <a href={lien}>{reseau}</a>)}
             </nav>
         </div>
     </footer>
