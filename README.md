@@ -76,12 +76,6 @@ Et c'est très simple :
 
 Vous préférez présenter un sujet ? 5 à 20 minutes suffisent : écrivez à [aperowebnancy+meetup@gmail.com](mailto:aperowebnancy+meetup@gmail.com).
 
-## Inspiration
-
--   [CaenCamp](https://caen.camp/)
--   Paris.js
--   React MTL
-
 ## L'ancien site
 
 Jusqu'à cette version, le site était fait avec Next.js et listait les talks et leurs intervenants, de 2014 à 2021. Son code et tout son contenu sont archivés sous le tag [`archive-site-nextjs`](https://github.com/aperowebnancy/aperowebnancy-website/tree/archive-site-nextjs).
