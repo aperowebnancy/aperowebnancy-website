@@ -6,7 +6,8 @@ Le site est une seule page Astro. Le [README](../README.md) explique comment la 
 
 1. Forkez le dépôt et modifiez la page.
 2. Vérifiez le résultat en local avec `pnpm dev`, sur grand écran et sur mobile.
-3. Ouvrez une pull request, en français, avec une capture d'écran si le rendu change.
+3. Lancez `pnpm format`, `pnpm lint` et `pnpm typecheck` : la CI fait les mêmes vérifications.
+4. Ouvrez une pull request, en français, avec une capture d'écran si le rendu change.
 
 Les dates et les sujets ne vont pas sur le site : ils sont sur [Meetup](https://www.meetup.com/fr-fr/aperos-web-nancy/).
 
