@@ -55,6 +55,7 @@ const jsonLd = {
     <meta name="description" content={description}>
     <link rel="canonical" href={Astro.site}>
     <link rel="sitemap" href="/sitemap-index.xml">
+    <meta name="google-site-verification" content="33EUCC-Zc5EVJc60ah7uEsU9Vps2Ysazfn0EhvDj4eY">
     <meta name="theme-color" content="#e8a33d">
 
     <meta property="og:type" content="website">
@@ -86,7 +87,7 @@ const jsonLd = {
             <div class="intro">
                 <h1>Une fois par mois, les développeurs web et mobile de Nancy se retrouvent autour d'un verre</h1>
                 <p>Un sujet, des questions, des retours d'expérience. Ouvert aux étudiants comme aux professionnels.</p>
-                <a class="bouton" href={meetup}>S'inscrire sur Meetup</a>
+                <a class="bouton" href={meetup} rel="me">S'inscrire sur Meetup</a>
             </div>
             <SousBock />
         </div>
@@ -114,7 +115,7 @@ const jsonLd = {
                 <p>5 à 20 minutes suffisent. Écrivez à <a href={`mailto:${email}`}>{email}</a></p>
             </section>
             <nav aria-label="Communauté">
-                {Object.entries(reseaux).map(([reseau, lien]) => <a href={lien}>{reseau}</a>)}
+                {Object.entries(reseaux).map(([reseau, lien]) => <a href={lien} rel="me">{reseau}</a>)}
             </nav>
         </div>
     </footer>
