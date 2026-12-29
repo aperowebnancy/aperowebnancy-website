@@ -1,19 +1,13 @@
 {
-  "name": "Apéro Web Nancy",
-  "short_name": "Apéro Web Nancy",
-  "icons": [
-    {
-      "src": "/android-chrome-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/android-chrome-384x384.png",
-      "sizes": "384x384",
-      "type": "image/png"
-    }
-  ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
-  "display": "standalone"
+    "name": "Apéro Web Nancy",
+    "short_name": "Apéro Web",
+    "lang": "fr",
+    "start_url": "/",
+    "icons": [
+        { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    ],
+    "theme_color": "#e8a33d",
+    "background_color": "#f4f5f0",
+    "display": "browser"
 }

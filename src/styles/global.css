@@ -1,0 +1,214 @@
+:root {
+    --ambre: #e8a33d;
+    --ambre-ombre: #b87a1c;
+    --encre: #18171c;
+    --papier: #f4f5f0;
+}
+
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+body {
+    margin: 0;
+    background: var(--papier);
+    color: var(--encre);
+    font:
+        1.125rem/1.55 'Space Grotesk',
+        'Helvetica Neue',
+        Arial,
+        sans-serif;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+h1,
+h2 {
+    font-weight: 700;
+    text-wrap: balance;
+}
+
+a {
+    color: inherit;
+    text-decoration-color: var(--ambre);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+}
+
+.contenu {
+    max-width: 77.5rem;
+    margin: 0 auto;
+    padding: 5rem 5vw;
+}
+
+/* En-tête */
+
+header {
+    background: var(--ambre);
+}
+
+header .contenu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+    align-items: center;
+    padding-block: 3rem;
+}
+
+.intro {
+    flex: 1 1 25rem;
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+}
+
+.intro p {
+    max-width: 32em;
+    font-size: 1.25rem;
+}
+
+h1 {
+    font-size: clamp(2.125rem, 1.2rem + 3vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+
+.bouton {
+    padding: 1rem 1.75rem;
+    border-radius: 99rem;
+    background: var(--encre);
+    color: var(--papier);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.bouton:hover {
+    background: var(--papier);
+    color: var(--encre);
+}
+
+.bouton:focus-visible {
+    outline-color: var(--encre);
+}
+
+/* Sous-bock */
+
+.sous-bock {
+    flex: 1 1 26rem;
+    height: auto;
+}
+
+.sous-bock text {
+    fill: var(--encre);
+    font-weight: 700;
+    text-anchor: middle;
+}
+
+.sous-bock .web {
+    font-weight: 500;
+}
+
+.ombre {
+    fill: var(--ambre-ombre);
+}
+
+.carton {
+    fill: var(--papier);
+}
+
+.lisere,
+.filet,
+.verre,
+.paille {
+    fill: none;
+    stroke: var(--encre);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.lisere {
+    stroke-width: 7;
+}
+
+.filet {
+    stroke-width: 3;
+}
+
+.verre {
+    stroke-width: 19;
+}
+
+.paille {
+    stroke-width: 13;
+}
+
+.boisson {
+    fill: var(--ambre);
+}
+
+/* Infos pratiques */
+
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+    gap: 2.5rem 3.5rem;
+}
+
+h2 {
+    margin-bottom: 0.5rem;
+    font-size: 2.125rem;
+    line-height: 1.1;
+}
+
+/* Pied de page */
+
+footer {
+    background: var(--encre);
+    color: var(--papier);
+}
+
+footer .contenu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem 4.5rem;
+    align-items: end;
+}
+
+footer section {
+    flex: 2 1 26rem;
+}
+
+footer h2 {
+    font-size: clamp(2.125rem, 1.6rem + 1.6vw, 2.75rem);
+}
+
+footer a {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+nav {
+    flex: 1 1 15rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+}
+
+nav a {
+    padding-block: 0.625rem;
+}

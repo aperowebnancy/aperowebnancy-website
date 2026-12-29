@@ -1,0 +1,156 @@
+---
+import SousBock from '../components/SousBock.astro';
+import '../styles/global.css';
+
+const nom = 'Apéro Web Nancy';
+const titre = `${nom} : le meetup des développeurs web et mobile`;
+const description =
+    "Une fois par mois, les développeurs web et mobile de Nancy se retrouvent autour d'un verre. Dates et inscriptions sur Meetup.";
+const meetup = 'https://www.meetup.com/fr-fr/aperos-web-nancy/';
+const email = 'aperowebnancy+meetup@gmail.com';
+const reseaux = {
+    Discord: 'https://discord.gg/Q8X8Bxq',
+    YouTube: 'https://www.youtube.com/channel/UC1kL4s_0LmZj0TQ4qmC3oZw',
+    Twitter: 'https://twitter.com/AperoWebNancy',
+    GitHub: 'https://github.com/aperowebnancy',
+};
+
+const url = new URL('/', Astro.site).href;
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'WebSite',
+            '@id': `${url}#site`,
+            url,
+            name: nom,
+            alternateName: ['Apéros Web Nancy', 'Apéro Web'],
+            description,
+            inLanguage: 'fr',
+            publisher: { '@id': `${url}#organisation` },
+        },
+        {
+            '@type': 'Organization',
+            '@id': `${url}#organisation`,
+            url,
+            name: nom,
+            description:
+                "Communauté de développeurs web et mobile à Nancy, réunie chaque mois autour d'un verre.",
+            logo: `${url}icon-512.png`,
+            image: `${url}partage.png`,
+            email,
+            foundingDate: '2014',
+            areaServed: { '@type': 'City', name: 'Nancy' },
+            sameAs: [meetup, ...Object.values(reseaux)],
+        },
+    ],
+};
+---
+
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{titre}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={url} />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+        <meta
+            name="google-site-verification"
+            content="33EUCC-Zc5EVJc60ah7uEsU9Vps2Ysazfn0EhvDj4eY"
+        />
+        <meta name="theme-color" content="#e8a33d" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={nom} />
+        <meta property="og:locale" content="fr_FR" />
+        <meta property="og:url" content={url} />
+        <meta property="og:title" content={titre} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={new URL('/partage.png', Astro.site)} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+            property="og:image:alt"
+            content="Apéro Web Nancy, le dernier mercredi du mois, de 19 h à 21 h"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <link rel="icon" href="/favicon.ico" sizes="32x32" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&amp;display=swap"
+        />
+
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    </head>
+    <body>
+        <header>
+            <div class="contenu">
+                <div class="intro">
+                    <h1>
+                        Une fois par mois, les développeurs web et mobile de Nancy se retrouvent
+                        autour d'un verre
+                    </h1>
+                    <p>
+                        Un sujet, des questions, des retours d'expérience. Ouvert aux étudiants
+                        comme aux professionnels.
+                    </p>
+                    <a class="bouton" href={meetup} rel="me">
+                        S'inscrire sur Meetup
+                    </a>
+                </div>
+                <SousBock />
+            </div>
+        </header>
+
+        <main class="contenu">
+            <section>
+                <h2>Le dernier mercredi du mois, à 19&nbsp;h</h2>
+                <p>
+                    La date exacte est annoncée sur Meetup. Elle bouge parfois&nbsp;: vérifiez avant
+                    de venir.
+                </p>
+            </section>
+            <section>
+                <h2>À la Rhumerie La&nbsp;Plantation</h2>
+                <p>
+                    <a href="https://www.openstreetmap.org/search?query=8%20rue%20Raymond%20Poincar%C3%A9%20Nancy">
+                        8, rue Raymond Poincaré, Nancy
+                    </a>
+                </p>
+            </section>
+            <section>
+                <h2>Avec ou sans talk</h2>
+                <p>
+                    Pas de speaker certains mois&nbsp;? On se retrouve quand même pour parler tech.
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            <div class="contenu">
+                <section>
+                    <h2>Envie de présenter un sujet&nbsp;?</h2>
+                    <p>
+                        5 à 20 minutes suffisent. Écrivez à <a href={`mailto:${email}`}>{email}</a>
+                    </p>
+                </section>
+                <nav aria-label="Communauté">
+                    {Object.entries(reseaux).map(([reseau, lien]) => (
+                        <a href={lien} rel="me">
+                            {reseau}
+                        </a>
+                    ))}
+                </nav>
+            </div>
+        </footer>
+    </body>
+</html>
